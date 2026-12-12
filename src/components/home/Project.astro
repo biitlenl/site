@@ -1,0 +1,14 @@
+---
+import Image from "astro/components/Image.astro";
+const { href, alt, image, title, description } = Astro.props;
+---
+
+<a href={href}>
+  <div class="text-4xl flex gap-2 hover:cursor-pointer py-2">
+    <Image alt={alt} src={image} class="self-start aspect-square w-10 h-10" />
+    <p>
+      <span class="font-medium">{title}</span>
+      <span>{description}</span>
+    </p>
+  </div>
+</a>

@@ -5,16 +5,16 @@ import "../main.css";
 import BiitleLogo from "../assets/logo.svg"
 
 const {
-  title = "biitle.nl - Really good software",
-  description = "biitle.nl. Productivity software and more. By aliens for humans.",
-  metaTitle = "biitle.nl - Really good software",
+  title = "biitle.nl Software",
+  description = "Software & apps",
+  metaTitle = "biitle.nl Software",
   url = "https://biitle.nl",
   noindex = false,
   css
 } = Astro.props;
 ---
 
-<html lang="en" class="scroll-smooth pb-4" style={css}>
+<html lang="en" class="scroll-smooth" style={css}>
   <head>
     <meta charset="UTF-8" /> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +25,7 @@ const {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="shortcut icon" href={BiitleLogo.src} type="image/svg+xml" />
   </head>
-  <body class="scroll-smooth flex flex-col justify-center items-center px-2">
+  <body class="scroll-smooth flex flex-col px-2">
     <slot />
   </body>
 </html>

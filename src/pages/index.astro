@@ -1,60 +1,206 @@
 ---
-import Project from "../components/card/Project.astro";
-import Footer from "../components/Footer.astro";
-import Navbar from "../components/nav/Navbar.astro";
 import Layout from "../layout/Layout.astro";
+import Image from "astro/components/Image.astro";
+
+import BiitleLogo from "../assets/navlogo.svg"
 
 import PodnativeLogo from "../assets/logos/podnative.svg"
-import HexadecimalLogo from "../assets/logos/hexadecimal.svg"
-import HexadecimalBackground from "../assets/backgrounds/hexadecimal.svg"
+import HexadecimalLogo from "../assets/logos/hexadecimal2.svg"
 import LightswitchLogo from "../assets/logos/lightswitch.svg"
+import GitHubLogo from "../assets/logos/github.svg"
+import MailIcon from "../assets/icons/mail.svg"
+import CopyrightIcon from "../assets/icons/copyright.svg"
+
+import Project from "../components/home/Project.astro";
+import Item from "../components/home/Item.astro";
 ---
 
 <Layout>
-  <Navbar />
-  <main class="xl:w-5xl gap-4 flex flex-col">
-    <h1 class="text-2xl md:text-4xl xl:text-6xl">
-      Hey, we're <span class="bg-amber-400">biitle.nl</span> and we make some cool
-      stuff.
-    </h1>
-    <section id="projects">
-      <h2 class="text-4xl mb-4">Projects</h2>
-      <div class="grid lg:grid-cols-3 gap-2">
-        <Project
-          href="/apps/lightswitch"
-          img={LightswitchLogo}
-          text="Lightswitch"
-          css="gap-2 py-3 pr-3"
-          bg="[#dc70df]"
-          textColor="white"
-        />
-        <Project
-          href="/apps/podnative"
-          img={PodnativeLogo}
-          text="Podnative"
-          css="gap-1 py-3 !bg-[#0E6BA8]"
-          textColor="white"
-        />
-        <Project
-          href="/apps/hx"
-          img={HexadecimalLogo}
-          text="Hexadecimal"
-          css={`gap-4 text-white py-3 bg-linear-to-b from-neutral-925 bg-cover to-neutral-950`}
-          style={{ backgroundImage: `url(${HexadecimalBackground.src})` }}
-          textColor="black"
-        />
+  <style>
+    :root {
+      --already-selected: 0;
+    }
+    html > :global(body) {
+      background-color: oklch(63.7% 0.237 25.331);
+    }
+    @property --i {
+      syntax: "<integer>";
+      inherits: true;
+      initial-value: 1;
+    }
+
+    :root {
+      --i: random(1, 10, 1);
+      --random-color-red-L: 63.7;
+      --random-color-red-C: 0.237;
+      --random-color-red-H: 25.331;
+      --random-color-red: oklch(63.7% 0.237 25.331);
+
+      --random-color-orange-L: 70.5;
+      --random-color-orange-C: 0.213;
+      --random-color-orange-H: 47.604;
+      --random-color-orange: oklch(70.5% 0.213 47.604);
+
+      --random-color-yellow-L: 85.2;
+      --random-color-yellow-C: 0.199;
+      --random-color-yellow-H: 91.936;
+      --random-color-yellow: oklch(85.2% 0.199 91.936);
+
+      --random-color-lime-L: 76.8;
+      --random-color-lime-C: 0.233;
+      --random-color-lime-H: 130.85;
+      --random-color-lime: oklch(76.8% 0.233 130.85);
+
+      --random-color-cyan-L: 78.9;
+      --random-color-cyan-C: 0.154;
+      --random-color-cyan-H: 211.53;
+      --random-color-cyan: oklch(78.9% 0.154 211.53);
+
+      --random-color-sky-L: 74.6;
+      --random-color-sky-C: 0.16;
+      --random-color-sky-H: 232.661;
+      --random-color-sky: oklch(74.6% 0.16 232.661);
+
+      --random-color-indigo-L: 58.5;
+      --random-color-indigo-C: 0.233;
+      --random-color-indigo-H: 277.117;
+      --random-color-indigo: oklch(58.5% 0.233 277.117);
+
+      --random-color-purple-L: 60.6;
+      --random-color-purple-C: 0.25;
+      --random-color-purple-H: 292.717;
+      --random-color-purple: oklch(60.6% 0.25 292.717);
+
+      --random-color-fuchsia-L: 66.7;
+      --random-color-fuchsia-C: 0.295;
+      --random-color-fuchsia-H: 322.15;
+      --random-color-fuchsia: oklch(66.7% 0.295 322.15);
+
+      --random-color-pink-L: 65.6;
+      --random-color-pink-C: 0.241;
+      --random-color-pink-H: 354.308;
+      --random-color-pink: oklch(65.6% 0.241 354.308);
+    }
+
+    @supports (background-color: rgb(random(1, 255), random(1, 255), random(1, 255))) {
+      :root {
+        --BgL: calc(
+            63.7 * max(0, 1 - abs(var(--i) - 1))
+          + 70.5 * max(0, 1 - abs(var(--i) - 2))
+          + 85.2 * max(0, 1 - abs(var(--i) - 3))
+          + 76.8 * max(0, 1 - abs(var(--i) - 4))
+          + 78.9 * max(0, 1 - abs(var(--i) - 5))
+          + 74.6 * max(0, 1 - abs(var(--i) - 6))
+          + 58.5 * max(0, 1 - abs(var(--i) - 7))
+          + 60.6 * max(0, 1 - abs(var(--i) - 8))
+          + 66.7 * max(0, 1 - abs(var(--i) - 9))
+          + 65.6 * max(0, 1 - abs(var(--i) - 10))
+        );
+        --BgC: calc(
+            0.237 * max(0, 1 - abs(var(--i) - 1))
+          + 0.213 * max(0, 1 - abs(var(--i) - 2))
+          + 0.199 * max(0, 1 - abs(var(--i) - 3))
+          + 0.233 * max(0, 1 - abs(var(--i) - 4))
+          + 0.154 * max(0, 1 - abs(var(--i) - 5))
+          + 0.16 * max(0, 1 - abs(var(--i) - 6))
+          + 0.233 * max(0, 1 - abs(var(--i) - 7))
+          + 0.25 * max(0, 1 - abs(var(--i) - 8))
+          + 0.295 * max(0, 1 - abs(var(--i) - 9))
+          + 0.241 * max(0, 1 - abs(var(--i) - 10))
+        );
+        --BgH: calc(
+            25.331 * max(0, 1 - abs(var(--i) - 1))
+          + 47.604 * max(0, 1 - abs(var(--i) - 2))
+          + 91.936 * max(0, 1 - abs(var(--i) - 3))
+          + 130.85 * max(0, 1 - abs(var(--i) - 4))
+          + 211.53 * max(0, 1 - abs(var(--i) - 5))
+          + 232.661 * max(0, 1 - abs(var(--i) - 6))
+          + 277.117 * max(0, 1 - abs(var(--i) - 7))
+          + 292.717 * max(0, 1 - abs(var(--i) - 8))
+          + 322.15 * max(0, 1 - abs(var(--i) - 9))
+          + 354.308 * max(0, 1 - abs(var(--i) - 10))
+        );
+      }
+      html > :global(body) {
+        --already-selected: 1;
+
+        /* cursed but it works on anything other than safari as of 2026-12-02 */
+        background: oklch(calc(var(--BgL) * 0.01) var(--BgC) var(--BgH));
+      }
+      .bg-end-gradient {
+        background: linear-gradient(to top, oklch(calc(var(--BgL) * 0.01) var(--BgC) var(--BgH)), transparent);
+      }
+      .bg-start-gradient {
+        background: linear-gradient(to bottom, oklch(calc(var(--BgL) * 0.01) var(--BgC) var(--BgH)), transparent);
+      }
+    }
+    @supports (background-color: random-item(auto, red, blue)) {
+      :root {
+        --random-color: random-item(auto, var(--random-color-red),
+          var(--random-color-orange),
+          var(--random-color-yellow),
+          var(--random-color-lime),
+          var(--random-color-cyan),
+          var(--random-color-sky),
+          var(--random-color-indigo),
+          var(--random-color-purple),
+          var(--random-color-fuchsia),
+          var(--random-color-pink));
+      }
+      html > :global(body) {
+        --already-selected: 1;
+
+        /* works only in safari technical preview as of 2026-12-02 */
+        background-color: var(--random-color);
+      }
+      .bg-end-gradient {
+        /* works only in safari technical preview as of 2026-12-02 */
+        background: linear-gradient(to top, var(--random-color), transparent);
+      }
+      .bg-start-gradient {
+        /* works only in safari technical preview as of 2026-12-02 */
+        background: linear-gradient(to bottom, var(--random-color), transparent);
+      }
+    }
+
+    main div:has(a:hover):not(.ignored) :global(a:not(:hover)) {
+      opacity: 0.5;
+    }
+  </style>
+  <script is:inline>
+    const alreadyRandomizedColor = getComputedStyle(document.body)
+      .getPropertyValue('--already-selected')
+      .trim();
+    
+    if (alreadyRandomizedColor == 1) {
+      // Only used in Safari (no support for random())
+      document.body.style.setProperty('--i', Math.floor(Math.random() * (11 - 1) + 1));
+    }
+  </script>
+  <div class="min-h-dvh m-0 grid grid-rows-[auto_1fr] px-4">
+    <nav class="fixed top-0 py-8 inset-x-0 pl-8 bg-start-gradient">
+      <a href="/" class="flex justify-start items-center h-6 gap-2 text-left text-white">
+        <Image src={BiitleLogo} class="h-full aspect-square" alt="biitle.nl Logo" width=18 height=18 loading="eager" />
+        <span class="text-lg">biitle.nl</span>
+      </a>
+    </nav>
+    <main class="text-white pt-36 pb-16 pl-2">
+      <div class="flex flex-col *:transition-all">
+        <Project alt="Lightswitch Logo" href="/apps/lightswitch" image={LightswitchLogo} title="Lightswitch" description="The missing Toggl Track client for Wear" />
+        <Project alt="Podnative Logo" href="/apps/podnative" image={PodnativeLogo} title="Podnative" description="Podcasts on your wrists" />
+        <Project alt="Hexadecimal Logo" href="/apps/hx" image={HexadecimalLogo} title="Hexadecimal" description="The simple hacker news client" />
       </div>
-    </section>
-    <section id="about">
-      <p class="text-lg">
-        Hey! Welcome to our site.
-        We host our projects and other things here.
-        Above this section you should see a grid of projects.
-        Click on any of them to see what they are! And below you can see links, our social media profiles, etc.
-        <br>
-        Thanks for visiting!
-      </p>
-    </section>
-  </main>
-  <Footer />
+
+      <div class="h-8" />
+
+      <div class="flex flex-col ignored">
+        <Item alt="GitHub Logo" href="https://github.com/biitlenl" image={GitHubLogo} description="github.com/biitlenl" />
+        <Item alt="Mail icon" image={MailIcon} description="aliens@[this sites name]" />
+        <Item alt="Copyright icon" image={CopyrightIcon} description="2026 biitle.nl" />
+      </div>
+    </main>
+    <footer class="text-white text-2xl py-8 font-medium fixed bottom-0 inset-x-0 px-8 bg-end-gradient">
+      <a href="/brandkit">Brand Kit</a>
+    </footer>
+  </div>
 </Layout>
