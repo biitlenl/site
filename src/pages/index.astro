@@ -31,94 +31,105 @@ import Item from "../components/home/Item.astro";
 
     :root {
       --i: random(1, 10, 1);
+
+      /* passes WCAG AA for Large Text*/
       --random-color-red-L: 63.7;
       --random-color-red-C: 0.237;
       --random-color-red-H: 25.331;
-      --random-color-red: oklch(63.7% 0.237 25.331);
+      --random-color-red: oklch(var(--random-color-red-L) var(--random-color-red-C) var(--random-color-red-H));
 
-      --random-color-orange-L: 70.5;
+      /* passes WCAG AA for Large Text*/
+      --random-color-orange-L: 67;
       --random-color-orange-C: 0.213;
       --random-color-orange-H: 47.604;
-      --random-color-orange: oklch(70.5% 0.213 47.604);
+      --random-color-orange: oklch(var(--random-color-orange-L) var(--random-color-orange-C) var(--random-color-orange-H));
 
-      --random-color-yellow-L: 85.2;
-      --random-color-yellow-C: 0.199;
-      --random-color-yellow-H: 91.936;
-      --random-color-yellow: oklch(85.2% 0.199 91.936);
+      /* passes WCAG AA for Large Text */
+      --random-color-lilac-L: 68.8;
+      --random-color-lilac-C: 0.203;
+      --random-color-lilac-H: 305.504;
+      --random-color-lilac: oklch(var(--random-color-lilac-L) var(--random-color-lilac-C) var(--random-color-lilac-H));
 
-      --random-color-lime-L: 76.8;
-      --random-color-lime-C: 0.233;
-      --random-color-lime-H: 130.85;
-      --random-color-lime: oklch(76.8% 0.233 130.85);
+      /* passes WCAG AA for Large Text */
+      --random-color-lime-L: 62;
+      --random-color-lime-C: 0.125;
+      --random-color-lime-H: 152;
+      --random-color-lime: oklch(var(--random-color-lime-L) var(--random-color-lime-C) var(--random-color-lime-H));
 
-      --random-color-cyan-L: 78.9;
-      --random-color-cyan-C: 0.154;
-      --random-color-cyan-H: 211.53;
-      --random-color-cyan: oklch(78.9% 0.154 211.53);
+      /* passes WCAG AA & AAA for Large Text + WCAG AA for Small Text */
+      --random-color-blue-L: 54.3;
+      --random-color-blue-C: 0.154;
+      --random-color-blue-H: 255.85;
+      --random-color-blue: oklch(var(--random-color-blue-L) var(--random-color-blue-C) var(--random-color-blue-H));
 
-      --random-color-sky-L: 74.6;
-      --random-color-sky-C: 0.16;
-      --random-color-sky-H: 232.661;
-      --random-color-sky: oklch(74.6% 0.16 232.661);
+      /* passes WCAG AA for Large Text */
+      --random-color-cyan-L: 59.2;
+      --random-color-cyan-C: 0.126;
+      --random-color-cyan-H: 223.8;
+      --random-color-cyan: oklch(var(--random-color-cyan-L) var(--random-color-cyan-C) var(--random-color-cyan-H));
 
+      /* passes WCAG AA & AAA for Large Text + WCAG AA for Small Text */
       --random-color-indigo-L: 58.5;
       --random-color-indigo-C: 0.233;
       --random-color-indigo-H: 277.117;
-      --random-color-indigo: oklch(58.5% 0.233 277.117);
+      --random-color-indigo: oklch(var(--random-color-indigo-L) var(--random-color-indigo-C) var(--random-color-indigo-H));
 
+      /* passes WCAG AA for Large Text */
       --random-color-purple-L: 60.6;
       --random-color-purple-C: 0.25;
       --random-color-purple-H: 292.717;
-      --random-color-purple: oklch(60.6% 0.25 292.717);
+      --random-color-purple: oklch(var(--random-color-purple-L) var(--random-color-purple-C) var(--random-color-purple-H));
+      
+      /* passes WCAG AA for Large Text */
+      --random-color-fuchsia-L: 65.6;
+      --random-color-fuchsia-C: 0.241;
+      --random-color-fuchsia-H: 354.308;
+      --random-color-fuchsia: oklch(var(--random-color-fuchsia-L) var(--random-color-fuchsia-C) var(--random-color-fuchsia-H));
 
-      --random-color-fuchsia-L: 66.7;
-      --random-color-fuchsia-C: 0.295;
-      --random-color-fuchsia-H: 322.15;
-      --random-color-fuchsia: oklch(66.7% 0.295 322.15);
-
+      /* passes WCAG AA for Large Text */
       --random-color-pink-L: 65.6;
       --random-color-pink-C: 0.241;
       --random-color-pink-H: 354.308;
-      --random-color-pink: oklch(65.6% 0.241 354.308);
+      --random-color-pink: oklch(var(--random-color-pink-L) var(--random-color-pink-C) var(--random-color-pink-H));
     }
 
     @supports (background-color: rgb(random(1, 255), random(1, 255), random(1, 255))) {
       :root {
         --BgL: calc(
-            63.7 * max(0, 1 - abs(var(--i) - 1))
-          + 70.5 * max(0, 1 - abs(var(--i) - 2))
-          + 85.2 * max(0, 1 - abs(var(--i) - 3))
-          + 76.8 * max(0, 1 - abs(var(--i) - 4))
-          + 78.9 * max(0, 1 - abs(var(--i) - 5))
-          + 74.6 * max(0, 1 - abs(var(--i) - 6))
-          + 58.5 * max(0, 1 - abs(var(--i) - 7))
-          + 60.6 * max(0, 1 - abs(var(--i) - 8))
-          + 66.7 * max(0, 1 - abs(var(--i) - 9))
-          + 65.6 * max(0, 1 - abs(var(--i) - 10))
+            var(--random-color-red-L)     * max(0, 1 - abs(var(--i) - 1))
+          + var(--random-color-orange-L)  * max(0, 1 - abs(var(--i) - 2))
+          + var(--random-color-lilac-L)  * max(0, 1 - abs(var(--i) - 3))
+          + var(--random-color-lime-L)    * max(0, 1 - abs(var(--i) - 4))
+          + var(--random-color-blue-L)    * max(0, 1 - abs(var(--i) - 5))
+          + var(--random-color-cyan-L)     * max(0, 1 - abs(var(--i) - 6))
+          + var(--random-color-indigo-L)  * max(0, 1 - abs(var(--i) - 7))
+          + var(--random-color-purple-L)  * max(0, 1 - abs(var(--i) - 8))
+          + var(--random-color-fuchsia-L) * max(0, 1 - abs(var(--i) - 9))
+          + var(--random-color-pink-L)    * max(0, 1 - abs(var(--i) - 10))
         );
         --BgC: calc(
-            0.237 * max(0, 1 - abs(var(--i) - 1))
-          + 0.213 * max(0, 1 - abs(var(--i) - 2))
-          + 0.199 * max(0, 1 - abs(var(--i) - 3))
-          + 0.233 * max(0, 1 - abs(var(--i) - 4))
-          + 0.154 * max(0, 1 - abs(var(--i) - 5))
-          + 0.16 * max(0, 1 - abs(var(--i) - 6))
-          + 0.233 * max(0, 1 - abs(var(--i) - 7))
-          + 0.25 * max(0, 1 - abs(var(--i) - 8))
-          + 0.295 * max(0, 1 - abs(var(--i) - 9))
-          + 0.241 * max(0, 1 - abs(var(--i) - 10))
+            var(--random-color-red-C)     * max(0, 1 - abs(var(--i) - 1))
+          + var(--random-color-orange-C)  * max(0, 1 - abs(var(--i) - 2))
+          + var(--random-color-lilac-C)  * max(0, 1 - abs(var(--i) - 3))
+          + var(--random-color-lime-C)    * max(0, 1 - abs(var(--i) - 4))
+          + var(--random-color-blue-C)    * max(0, 1 - abs(var(--i) - 5))
+          + var(--random-color-cyan-C)     * max(0, 1 - abs(var(--i) - 6))
+          + var(--random-color-indigo-C)  * max(0, 1 - abs(var(--i) - 7))
+          + var(--random-color-purple-C)  * max(0, 1 - abs(var(--i) - 8))
+          + var(--random-color-fuchsia-C) * max(0, 1 - abs(var(--i) - 9))
+          + var(--random-color-pink-C)    * max(0, 1 - abs(var(--i) - 10))
         );
         --BgH: calc(
-            25.331 * max(0, 1 - abs(var(--i) - 1))
-          + 47.604 * max(0, 1 - abs(var(--i) - 2))
-          + 91.936 * max(0, 1 - abs(var(--i) - 3))
-          + 130.85 * max(0, 1 - abs(var(--i) - 4))
-          + 211.53 * max(0, 1 - abs(var(--i) - 5))
-          + 232.661 * max(0, 1 - abs(var(--i) - 6))
-          + 277.117 * max(0, 1 - abs(var(--i) - 7))
-          + 292.717 * max(0, 1 - abs(var(--i) - 8))
-          + 322.15 * max(0, 1 - abs(var(--i) - 9))
-          + 354.308 * max(0, 1 - abs(var(--i) - 10))
+            var(--random-color-red-H)     * max(0, 1 - abs(var(--i) - 1))
+          + var(--random-color-orange-H)  * max(0, 1 - abs(var(--i) - 2))
+          + var(--random-color-lilac-H)  * max(0, 1 - abs(var(--i) - 3))
+          + var(--random-color-lime-H)    * max(0, 1 - abs(var(--i) - 4))
+          + var(--random-color-blue-H)    * max(0, 1 - abs(var(--i) - 5))
+          + var(--random-color-cyan-H)     * max(0, 1 - abs(var(--i) - 6))
+          + var(--random-color-indigo-H)  * max(0, 1 - abs(var(--i) - 7))
+          + var(--random-color-purple-H)  * max(0, 1 - abs(var(--i) - 8))
+          + var(--random-color-fuchsia-H) * max(0, 1 - abs(var(--i) - 9))
+          + var(--random-color-pink-H)    * max(0, 1 - abs(var(--i) - 10))
         );
       }
       html > :global(body) {
@@ -138,10 +149,10 @@ import Item from "../components/home/Item.astro";
       :root {
         --random-color: random-item(auto, var(--random-color-red),
           var(--random-color-orange),
-          var(--random-color-yellow),
+          var(--random-color-lilac),
           var(--random-color-lime),
+          var(--random-color-blue),
           var(--random-color-cyan),
-          var(--random-color-sky),
           var(--random-color-indigo),
           var(--random-color-purple),
           var(--random-color-fuchsia),
@@ -174,7 +185,7 @@ import Item from "../components/home/Item.astro";
     
     if (alreadyRandomizedColor == 1) {
       // Only used in Safari (no support for random())
-      document.body.style.setProperty('--i', Math.floor(Math.random() * (11 - 1) + 1));
+      document.documentElement.style.setProperty('--i', Math.floor(Math.random() * (11 - 1) + 1));
     }
   </script>
   <div class="min-h-dvh m-0 grid grid-rows-[auto_1fr] px-4">
