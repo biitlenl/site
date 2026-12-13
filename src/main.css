@@ -14,3 +14,7 @@ img {
     user-select: none;
     pointer-events: none;
 }
+
+.biitle-heading {
+    @apply text-4xl font-medium;
+}

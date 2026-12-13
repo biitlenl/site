@@ -1,8 +1,7 @@
 ---
-import Meta from "../components/Meta.astro";
 import "../main.css";
 
-import BiitleLogo from "../assets/logo.svg"
+import BaseLayout from "./BaseLayout.astro";
 
 const {
   title = "biitle.nl Software",
@@ -14,18 +13,6 @@ const {
 } = Astro.props;
 ---
 
-<html lang="en" class="scroll-smooth" style={css}>
-  <head>
-    <meta charset="UTF-8" /> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <Meta title={title} description={description} metaTitle={metaTitle} url={url} />
-
-    {noindex && <meta name="robots" content="noindex">}
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="shortcut icon" href={BiitleLogo.src} type="image/svg+xml" />
-  </head>
-  <body class="scroll-smooth flex flex-col px-2">
-    <slot />
-  </body>
-</html>
+<BaseLayout title={title} description={description} metaTitle={metaTitle} url={url} noindex={noindex} css={css} >
+  <slot />
+</BaseLayout>
